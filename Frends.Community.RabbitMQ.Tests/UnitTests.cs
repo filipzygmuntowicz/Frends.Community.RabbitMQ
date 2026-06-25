@@ -2,7 +2,7 @@
 using RabbitMQ.Client;
 using System;
 using System.Linq;
-
+using System.Threading.Tasks;
 namespace Frends.Community.RabbitMQ.Tests
 {
 
@@ -25,7 +25,6 @@ namespace Frends.Community.RabbitMQ.Tests
         private WriteInputParamsString _inputParametersString = new WriteInputParamsString();
 
         private ReadInputParams _outputReadParams;
-
 
         /// <summary>
         /// Deletes test exchange and queue if it exists
@@ -115,6 +114,34 @@ namespace Frends.Community.RabbitMQ.Tests
             };
         }
 
+        [Test]
+        public async Task StreamTest()
+        {
+            await RrabbitMqStreams.WriteMessageString(new WriteStreamInputParamsString
+            {
+                Data = "TEST MESSAGE 1",
+                HostName = TestHost,
+                StreamName = "stream",
+            });
+            var output1 = await RrabbitMqStreams.ReadMessage(new ReadStreamInputParams
+            {
+                HostName = TestHost,
+                StreamName = "stream",
+                OffsetTimestamp = new DateTimeOffset(DateTime.UtcNow.AddSeconds(-1)),
+            });
+            await RrabbitMqStreams.WriteMessageString(new WriteStreamInputParamsString
+            {
+                Data = "TEST MESSAGE 2",
+                HostName = TestHost,
+                StreamName = "stream",
+            });
+            var output2 = await RrabbitMqStreams.ReadMessage(new ReadStreamInputParams
+            {
+                HostName = TestHost,
+                StreamName = "stream",
+            });
+            Assert.IsTrue(output1.Messages.Count >= 1 && output2.Messages.Count >= 2);
+        }
         [Test]
         public void TestWriteRead()
         {

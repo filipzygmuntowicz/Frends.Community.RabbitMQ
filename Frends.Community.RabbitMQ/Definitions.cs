@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
@@ -78,6 +79,40 @@ namespace Frends.Community.RabbitMQ
     }
 
     /// <summary>
+    /// Collection of read stream message parameters.
+    /// </summary>
+    public class ReadStreamInputParams
+    {
+        /// <summary>
+        /// Name of the queue.
+        /// </summary>
+        [DefaultValue("sampleStream")]
+        [DisplayName(@"Stream name")]
+        [DisplayFormat(DataFormatString = "Text")]
+        public string StreamName { get; set; }
+        /// <summary>
+        /// RabbitMQ host name.
+        /// </summary>
+        [PasswordPropertyText]
+        [DefaultValue("localhost")]
+        [DisplayName(@"Host name")]
+        [DisplayFormat(DataFormatString = "Text")]
+        public string HostName { get; set; }
+        /// <summary>
+        /// Timestamp of the offset to start reading messages from. If not set, will read from the earliest message.
+        /// </summary>
+        [DefaultValue(null)]
+        [DisplayName(@"Offset timestamp")]
+        public DateTimeOffset? OffsetTimestamp { get; set; }
+        /// <summary>
+        /// Use URI instead of a hostname.
+        /// </summary>
+        [DefaultValue(false)]
+        [DisplayName(@"Use URI for connection")]
+        public bool ConnectWithURI { get; set; }
+    }
+
+    /// <summary>
     /// Collection of write message parameters.
     /// </summary>
     public class WriteInputParams
@@ -146,6 +181,71 @@ namespace Frends.Community.RabbitMQ
         /// List of headers to be added to the request.
         /// </summary>
         public Header[] Headers { get; set; }
+    }
+
+    /// <summary>
+    /// Collection of write message parameters.
+    /// </summary>
+    public class WriteStreamInputParamsBase
+    {
+        /// <summary>
+        /// Name of the stream.
+        /// </summary>
+        [DefaultValue("sampleStream")]
+        [DisplayName(@"Stream name")]
+        [DisplayFormat(DataFormatString = "Text")]
+        public string StreamName { get; set; }
+
+        /// <summary>
+        /// RabbitMQ host name.
+        /// </summary>
+        [PasswordPropertyText]
+        [DisplayName(@"Host name")]
+        [DisplayFormat(DataFormatString = "Text")]
+        public string HostName { get; set; }
+        /// <summary>
+        /// Use URI instead of a hostname.
+        /// </summary>
+        [DefaultValue(false)]
+        [DisplayName(@"Use URI for connection")]
+        public bool ConnectWithURI { get; set; }
+        /// <summary>
+        /// True to declare queue when writing.
+        /// </summary>
+        [DefaultValue(false)]
+        [DisplayName(@"True to declare queue before writing. False to not declare it")]
+        public bool Create { get; set; }
+        /// <summary>
+		/// Durable option when creating queue.
+		/// </summary>
+		[DefaultValue(true)]
+        [DisplayName(@"Set durable option when creating queue")]
+        public bool Durable { get; set; }
+
+        /// <summary>
+        /// List of headers to be added to the request.
+        /// </summary>
+        public Header[] Headers { get; set; }
+    }
+
+    public class WriteStreamInputParams : WriteStreamInputParamsBase
+    {
+        /// <summary>
+        /// Data payload.
+        /// </summary>
+        [DisplayName(@"Data")]
+        [DisplayFormat(DataFormatString = "Expression")]
+        public byte[] Data { get; set; }
+    }
+
+    public class WriteStreamInputParamsString : WriteStreamInputParamsBase
+    {
+        /// <summary>
+        /// Data payload in string. Will be internally converted to byte array using UTF8.Convert method.
+        /// </summary>
+        [DisplayName(@"Data")]
+        [DisplayFormat(DataFormatString = "Text")]
+        public string Data { get; set; }
     }
 
     public class WriteInputParamsString
@@ -218,7 +318,6 @@ namespace Frends.Community.RabbitMQ
     public class Output
     {
         public List<Message> Messages { get; set; } = new List<Message>();
-
     }
 
     public class Message

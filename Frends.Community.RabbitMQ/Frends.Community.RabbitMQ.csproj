@@ -1,7 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-	<TargetFrameworks>netstandard2.0;net471;net6.0;net8.0</TargetFrameworks>
+	<TargetFrameworks>net8.0</TargetFrameworks>
+
+    <PackageId>MyCompany.MyLibrary</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Your Name</Authors>
+    <Company>MyCompany</Company>
+    <Description>A library that does something useful.</Description>
+
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <authors>HiQ Finland</authors>
     <copyright>HiQ Finland</copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -24,7 +32,9 @@
     <PackageReference Include="RabbitMQ.Client" Version="6.2.1" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
     <PackageReference Include="System.Memory" Version="4.6.0" />
+        <PackageReference Include="RabbitMQ.Stream.Client" Version="1.9.0" />
   </ItemGroup>
+
 
 </Project>
 
