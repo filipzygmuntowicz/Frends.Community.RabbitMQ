@@ -5,7 +5,7 @@
     <authors>HiQ Finland</authors>
     <copyright>HiQ Finland</copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/CommunityHiQ/Frends.Community.RabbitMQ</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/CommunityHiQ/Frends.Community.RabbitMQWithStreams</PackageProjectUrl>
     <IncludeSource>true</IncludeSource>
     <PackageTags>Frends</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

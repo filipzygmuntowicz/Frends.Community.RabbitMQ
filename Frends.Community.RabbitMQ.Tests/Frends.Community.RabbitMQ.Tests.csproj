@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Frends.Community.RabbitMQ\Frends.Community.RabbitMQ.csproj" />
+    <ProjectReference Include="..\Frends.Community.RabbitMQWithStreams\Frends.Community.RabbitMQWithStreams.csproj" />
   </ItemGroup>
 
 </Project>

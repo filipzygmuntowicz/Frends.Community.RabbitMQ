@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 #pragma warning disable CS1591
 
-namespace Frends.Community.RabbitMQ
+namespace Frends.Community.RabbitMQWithStreams
 {
     /// <summary>
     /// Acknowledge type for manual operation.

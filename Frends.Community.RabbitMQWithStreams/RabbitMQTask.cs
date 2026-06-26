@@ -5,20 +5,20 @@ using System.ComponentModel;
 using System.Text;
 using System.Linq;
 
-namespace Frends.Community.RabbitMQ
+namespace Frends.Community.RabbitMQWithStreams
 {
     /// <summary>
     /// Collection of tasks for interfacing with RabbitMQ.
     /// </summary>
     public class RabbitMQTask
     {
-        private const string HEADER_APPID           = "X-AppId";
-        private const string HEADER_CLUSTERID       = "X-ClusterId";
+        private const string HEADER_APPID = "X-AppId";
+        private const string HEADER_CLUSTERID = "X-ClusterId";
         private const string HEADER_CONTENTENCODING = "Content-Encoding";
-        private const string HEADER_CONTENTTYPE     = "Content-Type";
-        private const string HEADER_CORRELATIONID   = "X-CorrelationId";
-        private const string HEADER_EXPIRATION      = "X-Expiration";
-        private const string HEADER_MESSAGEID       = "X-MessageId";
+        private const string HEADER_CONTENTTYPE = "Content-Type";
+        private const string HEADER_CORRELATIONID = "X-CorrelationId";
+        private const string HEADER_EXPIRATION = "X-Expiration";
+        private const string HEADER_MESSAGEID = "X-MessageId";
 
         private static IConnection _connection = null;
         private static IModel _channel = null;
@@ -36,7 +36,7 @@ namespace Frends.Community.RabbitMQ
                 var newUri = new Uri(hostName);
                 return (currentConnetion.Endpoint.HostName != newUri.Host);
             }
-            
+
             else // Connect direct by host name.
             {
                 return (currentConnetion.Endpoint.HostName != hostName);
@@ -46,7 +46,7 @@ namespace Frends.Community.RabbitMQ
         private static void OpenConnectionIfClosed(string hostName, bool connectWithURI)
         {
             // Close connection if hostname has changed.
-            if (IsConnectionHostNameChanged(_connection, hostName, connectWithURI)) 
+            if (IsConnectionHostNameChanged(_connection, hostName, connectWithURI))
             {
                 CloseConnection();
             }
@@ -93,7 +93,7 @@ namespace Frends.Community.RabbitMQ
         /// Writes message to a queue.
         /// </summary>
         /// <param name="inputParams"></param>
-        public static bool WriteMessage([PropertyTab]WriteInputParams inputParams)
+        public static bool WriteMessage([PropertyTab] WriteInputParams inputParams)
         {
             OpenConnectionIfClosed(inputParams.HostName, inputParams.ConnectWithURI);
 
@@ -124,7 +124,7 @@ namespace Frends.Community.RabbitMQ
         /// </summary>
         /// <param name="inputParams"></param>
         /// <returns></returns>
-        public static bool WriteMessageString([PropertyTab]WriteInputParamsString inputParams)
+        public static bool WriteMessageString([PropertyTab] WriteInputParamsString inputParams)
         {
             var wip = new WriteInputParams
             {
@@ -148,7 +148,7 @@ namespace Frends.Community.RabbitMQ
         /// </summary>
         /// <param name="inputParams"></param>
         /// <returns>JSON structure with message contents: string Data, Dictionary(string,string) Headers, ulong DeliveryTag, uint MessageCount</returns>
-        public static Output ReadMessage([PropertyTab]ReadInputParams inputParams)
+        public static Output ReadMessage([PropertyTab] ReadInputParams inputParams)
         {
             var output = new Output();
 
@@ -213,7 +213,7 @@ namespace Frends.Community.RabbitMQ
         /// </summary>
         /// <param name="inputParams"></param>
         /// <returns>JSON structure with message contents: string Data, Dictionary(string,string) Headers, ulong DeliveryTag, uint MessageCount</returns>
-        public static OutputString ReadMessageString([PropertyTab]ReadInputParams inputParams)
+        public static OutputString ReadMessageString([PropertyTab] ReadInputParams inputParams)
         {
             var messages = ReadMessage(inputParams);
             OutputString outString = new OutputString
@@ -277,7 +277,8 @@ namespace Frends.Community.RabbitMQ
 
             var messageHeaders = new Dictionary<string, object>();
 
-            headers.ToList().ForEach(header => {
+            headers.ToList().ForEach(header =>
+            {
                 switch (header.Name)
                 {
                     case HEADER_APPID:

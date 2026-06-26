@@ -2,8 +2,9 @@
 using RabbitMQ.Client;
 using System;
 using System.Linq;
+using Frends.Community.RabbitMQWithStreams;
 
-namespace Frends.Community.RabbitMQ.Tests
+namespace Frends.Community.RabbitMQWithStreams.Tests
 {
 
     /// <summary>
