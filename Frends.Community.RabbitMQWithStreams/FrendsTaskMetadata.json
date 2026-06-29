@@ -1,19 +1,13 @@
 ﻿{
   "Tasks": [
     {
-      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RabbitMQTask.WriteMessage"
+      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RrabbitMqStreams.WriteMessage"
     },
     {
-      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RabbitMQTask.WriteMessageString"
+      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RrabbitMqStreams.WriteMessageString"
     },
     {
-      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RabbitMQTask.ReadMessage"
-    },
-    {
-      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RabbitMQTask.ReadMessageString"
-    },
-    {
-      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RabbitMQTask.AcknowledgeMessage"
+      "TaskMethod": "Frends.Community.RabbitMQWithStreams.RrabbitMqStreams.ReadMessage"
     }
   ]
 }

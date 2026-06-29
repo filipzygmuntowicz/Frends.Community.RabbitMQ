@@ -2,7 +2,7 @@
 using RabbitMQ.Client;
 using System;
 using System.Linq;
-using Frends.Community.RabbitMQWithStreams;
+using System.Threading.Tasks;
 
 namespace Frends.Community.RabbitMQWithStreams.Tests
 {
@@ -26,7 +26,6 @@ namespace Frends.Community.RabbitMQWithStreams.Tests
         private WriteInputParamsString _inputParametersString = new WriteInputParamsString();
 
         private ReadInputParams _outputReadParams;
-
 
         /// <summary>
         /// Deletes test exchange and queue if it exists
@@ -116,6 +115,45 @@ namespace Frends.Community.RabbitMQWithStreams.Tests
             };
         }
 
+        [Test]
+        public async Task StreamTest()
+        {
+
+            await RrabbitMqStreams.WriteMessageString(new WriteStreamInputParamsString
+            {
+                Data = "TEST MESSAGE 2",
+                HostName = hostName,
+                StreamName = "sampleStream",
+                UserName = userName,
+                Password = password
+            });
+            //var output2 = await RrabbitMqStreams.ReadMessage(new ReadStreamInputParams
+            //{
+            //    HostName = hostName,
+            //    StreamName = "sampleStream",
+            //    UserName = userName,
+            //    Password = password
+            //});
+            //output2.Messages.ForEach(m => Console.WriteLine(m.Data));
+            //await RrabbitMqStreams.WriteMessageString(new WriteStreamInputParamsString
+            //{
+            //    Data = "TEST MESSAGE 1",
+            //    HostName = hostName,
+            //    StreamName = "sampleStream",
+            //    UserName = userName,
+            //    Password = password
+            //});
+            //var output1 = await RrabbitMqStreams.ReadMessage(new ReadStreamInputParams
+            //{
+            //    HostName = hostName,
+            //    StreamName = "sampleStream",
+            //    OffsetTimestamp = new DateTimeOffset(DateTime.UtcNow.AddSeconds(-1)),
+            //    UserName = userName,
+            //    Password = password
+            //});
+            //
+            //Assert.IsTrue(output1.Messages.Count >= 1 && output2.Messages.Count >= 2);
+        }
         [Test]
         public void TestWriteRead()
         {
